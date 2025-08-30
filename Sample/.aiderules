@@ -1,0 +1,34 @@
+# AiDE Rules for Recipe Search Application
+
+This file documents key patterns, conventions, and learnings for this project to ensure consistency and efficiency.
+
+## 1. Memento Management
+- **Trigger**: Any significant change in project direction, architecture, or core functionality.
+- **Action**: Update all relevant Memento files (`projectbrief.md`, `techContext.md`, `systemPatterns.md`, etc.). `activeContext.md` and `progress.md` must be updated after every major task completion.
+
+## 2. Backend Development
+- **Naming Convention**:
+    - `Entity`: Singular (e.g., `Recipe`)
+    - `DTO`: Suffix with `Dto` (e.g., `RecipeDto`)
+    - `Controller`: Suffix with `Controller` (e.g., `RecipeController`)
+    - `Service`: Suffix with `Service` (e.g., `RecipeService`)
+    - `Repository`: Suffix with `Repository` (e.g., `RecipeRepository`)
+- **Logging**: Use SLF4J. Log entry and exit points for public service methods. Log errors with stack traces in the global exception handler.
+- **Testing**: Strive for high test coverage. Use Mockito for dependencies in unit tests. Use `@SpringBootTest` for integration tests.
+
+## 3. Frontend Development
+- **Component Structure**: Follow the Atomic Design methodology. Keep components small and focused on a single responsibility.
+- **Styling**: Use CSS-in-JS for component-scoped styles. Define a global theme for consistent colors, fonts, and spacing.
+- **State Management**: Prefer React Context for simple state. Avoid more complex libraries unless the application's state management needs grow significantly.
+
+## 4. Tool Usage
+- **Spring Initializr**: To bootstrap the backend, use the web interface or `curl` to generate a project with the following dependencies:
+    - Spring Web
+    - Spring Data JPA
+    - H2 Database
+    - Lombok
+    - Spring Boot DevTools
+    - Validation
+    - Springdoc OpenAPI
+    - Hibernate Search (`org.hibernate.search:hibernate-search-mapper-orm-orm6` and `org.hibernate.search:hibernate-search-backend-lucene`)
+- **Build Tool**: Use Maven for the backend. Use `npm` or `yarn` for the frontend.
